@@ -1,0 +1,76 @@
+
+package com.mifka.visuals;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.view.Gravity;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Switch;
+
+public class MainActivity extends Activity {
+
+    int purple = Color.rgb(155, 115, 230);
+    int background = Color.rgb(248, 245, 255);
+
+    LinearLayout layout;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(24, 35, 24, 24);
+        layout.setBackgroundColor(background);
+
+        TextView title = new TextView(this);
+        title.setText("MIFKA VISUALS");
+        title.setTextSize(27);
+        title.setTextColor(purple);
+        title.setTypeface(null, Typeface.BOLD);
+        title.setGravity(Gravity.CENTER);
+        layout.addView(title);
+
+        TextView subtitle = new TextView(this);
+        subtitle.setText("Visual control panel");
+        subtitle.setTextSize(14);
+        subtitle.setTextColor(Color.GRAY);
+        subtitle.setGravity(Gravity.CENTER);
+        layout.addView(subtitle);
+
+        addSection("VISUALS");
+        addSwitch("Entity ESP");
+        addSwitch("Tracers");
+        addSwitch("Nametags");
+        addSwitch("Item ESP");
+
+        addSection("HUD");
+        addSwitch("FPS Counter");
+        addSwitch("Coordinates");
+        addSwitch("Compact HUD");
+
+        setContentView(layout);
+    }
+
+    void addSection(String name) {
+        TextView section = new TextView(this);
+        section.setText(name);
+        section.setTextColor(purple);
+        section.setTextSize(16);
+        section.setTypeface(null, Typeface.BOLD);
+        section.setPadding(0, 28, 0, 8);
+        layout.addView(section);
+    }
+
+    void addSwitch(String name) {
+        Switch sw = new Switch(this);
+        sw.setText(name);
+        sw.setTextSize(16);
+        sw.setTextColor(Color.DKGRAY);
+        sw.setPadding(5, 12, 5, 12);
+        layout.addView(sw);
+    }
+}
